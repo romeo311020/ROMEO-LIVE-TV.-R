@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROMEO LIVE TV</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+body {
+  margin: 0;
+  font-family: 'Cairo', sans-serif;
+  background-color: #100000; /* أحمر داكن جدًا جدًا */
+  color: #fff;
+}
+.hero-bg {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, #4b0000, #800000, #a00000);
+  background-size: 600% 600%;
+  animation: gradientBG 30s ease infinite;
+  z-index: -1;
+}
+@keyframes gradientBG {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+.welcome-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}
+.welcome-container h1 {
+  font-size: 4rem;
+  color: #fff; /* ROMEO LIVE TV بالابيض */
+  text-shadow: 2px 2px 15px gold;
+}
+.welcome-container button {
+  margin-top: 30px;
+  padding: 20px 50px;
+  font-size: 1.7rem;
+  background-color: gold;
+  color: #000;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #fff;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.welcome-container button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 30px #fff;
+}
+.search-bar {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0 10px 0;
+}
+.search-bar input {
+  width: 90%;
+  max-width: 700px;
+  padding: 15px;
+  border-radius: 15px;
+  border: none;
+  font-size: 1.2rem;
+}
+.navbar {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.navbar button {
+  background-color: #4b0000;
+  color: #fff;
+  padding: 25px 40px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 15px;
+  margin: 15px;
+  cursor: pointer;
+  box-shadow: 0 0 15px yellow;
+}
+.navbar button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px yellow;
+}
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  padding: 20px;
+}
+.card {
+  background-color: rgba(75,0,0,0.7);
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 0 15px #ff0;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card img {
+  width: 100%;
+  border-radius: 12px;
+}
+.card button {
+  margin-top: 15px;
+  padding: 15px 30px;
+  background-color: gold;
+  color: #000;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 0 15px #fff;
+}
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #ff0;
+}
+footer {
+  text-align: center;
+  padding: 15px;
+  background-color: #4b0000;
+  color: #fff;
+}
+/* شريط التواصل الجديد */
+.contact-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #220000;
+  padding: 10px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.contact-bar span {
+  font-size: 1.2rem;
+  color: #fff;
+  font-weight: bold;
+}
+.contact-bar a img {
+  width: 40px;
+  height: 40px;
+  transition: transform 0.2s;
+}
+.contact-bar a img:hover {
+  transform: scale(1.2);
+}
+</style>
+</head>
+<body>
+<div class="hero-bg"></div>
+
+<!-- الصفحة الترحيبية -->
+<div class="welcome-container" id="welcomePage">
+  <h1>ROMEO LIVE TV</h1>
+  <button onclick="showMainPage()">دخول الموقع</button>
+</div>
+
+<!-- الصفحة الرئيسية -->
+<div id="mainPage" style="display:none;">
+  <!-- شريط البحث أعلى الصفحة -->
+  <div class="search-bar">
+    <input type="text" placeholder="ابحث عن قنوات، مباريات، أفلام أو مسلسلات..." onkeyup="searchContent(this.value)">
+  </div>
+
+  <div class="navbar">
+    <button onclick="showSection('live')">البث المباشر</button>
+    <button onclick="showSection('today')">مباريات اليوم</button>
+    <button onclick="showSection('highlights')">ملخصات المباريات</button>
+    <button onclick="showSection('series')">المسلسلات</button>
+    <button onclick="showSection('movies')">الأفلام</button>
+  </div>
+
+  <!-- البث المباشر -->
+  <div class="card-container" id="live" style="display:none;">
+    <div class="card"><h3>beIN SPORTS</h3><button onclick="redirect('https://www.beinsports.com')">شاهد القنوات</button></div>
+    <div class="card"><h3>MBC</h3><button onclick="redirect('https://www.mbc.net')">شاهد القنوات</button></div>
+    <div class="card"><h3>ON Time Sport</h3><button onclick="redirect('https://www.ontimesport.com')">شاهد القنوات</button></div>
+  </div>
+
+  <!-- مباريات اليوم -->
+  <div class="card-container" id="today" style="display:none;">
+    <div class="card"><h3>الأهلي × الزمالك</h3><p>الساعة: 20:00</p><p>البطولة: الدوري المصري</p><button onclick="redirect('https://example.com/match1')">مشاهدة البث</button></div>
+    <div class="card"><h3>برشلونة × ريال مدريد</h3><p>الساعة: 22:00</p><p>البطولة: الليجا</p><button onclick="redirect('https://example.com/match2')">مشاهدة البث</button></div>
+  </div>
+
+  <!-- الملخصات -->
+  <div class="card-container" id="highlights" style="display:none;">
+    <div class="card"><h3>الأهلي × الزمالك</h3><p>النتيجة: 2-1</p><button onclick="redirect('https://example.com/highlight1')">مشاهدة الملخص</button></div>
+  </div>
+
+  <!-- المسلسلات -->
+  <div class="card-container" id="series" style="display:none;">
+    <!-- أقسام فرعية -->
+    <div class="card" onclick="showSeriesSub('ramadan')"><h3>مسلسلات رمضان 2026</h3></div>
+    <div class="card" onclick="showSeriesSub('egypt')"><h3>مسلسلات مصرية</h3></div>
+  </div>
+  <!-- بطاقات المسلسلات الفرعية -->
+  <div class="card-container" id="ramadan" style="display:none;">
+    <div class="card"><h3>مسلسل 1</h3><button onclick="redirect('https://example.com/series1')">مشاهدة الحلقة</button></div>
+    <div class="card"><h3>مسلسل 2</h3><button onclick="redirect('https://example.com/series2')">مشاهدة الحلقة</button></div>
+  </div>
+  <div class="card-container" id="egypt" style="display:none;">
+    <div class="card"><h3>مسلسل مصري 1</h3><button onclick="redirect('https://example.com/series3')">مشاهدة الحلقة</button></div>
+    <div class="card"><h3>مسلسل مصري 2</h3><button onclick="redirect('https://example.com/series4')">مشاهدة الحلقة</button></div>
+  </div>
+
+  <!-- الأفلام -->
+  <div class="card-container" id="movies" style="display:none;">
+    <div class="card"><h3>فيلم اكشن 2026</h3><button onclick="redirect('https://example.com/movie1')">مشاهدة الفيلم</button></div>
+    <div class="card"><h3>فيلم دراما</h3><button onclick="redirect('https://example.com/movie2')">مشاهدة الفيلم</button></div>
+  </div>
+</div>
+
+<!-- الفوتر -->
+<footer>
+  روماني جرجس ¶ كيرلس عياد
+</footer>
+
+<!-- شريط التواصل -->
+<div class="contact-bar">
+  <span>التواصل مع الدعم:</span>
+  <a href="https://wa.me/201286716976" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="واتساب"></a>
+  <a href="https://www.instagram.com/kerolles_ayad?igsh=MXU5aDA2NHhzN3l4Nw==" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="انستجرام"></a>
+  <a href="https://www.facebook.com/share/1CW5VW298j/" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="فيسبوك"></a>
+  <a href="https://t.me/+201286716976" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" alt="تيليجرام"></a>
+</div>
+
+<script>
+function showMainPage() {
+  document.getElementById('welcomePage').style.display = 'none';
+  document.getElementById('mainPage').style.display = 'block';
+}
+function showSection(sectionId) {
+  let sections = ['live','today','highlights','series','movies','ramadan','egypt'];
+  sections.forEach(id => {
+    document.getElementById(id).style.display = (id === sectionId) ? 'grid' : 'none';
+  });
+}
+function showSeriesSub(subId){
+  showSection(subId);
+}
+function redirect(url) {
+  window.open(url, '_blank');
+}
+function searchContent(query) {
+  query = query.toLowerCase();
+  let cards = document.querySelectorAll('.card-container .card');
+  cards.forEach(card => {
+    let text = card.textContent.toLowerCase();
+    card.style.display = text.includes(query) ? 'block' : 'none';
+  });
+}
+</script>
+</body>
+</html>
